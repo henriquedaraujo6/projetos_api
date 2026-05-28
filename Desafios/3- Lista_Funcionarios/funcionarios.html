@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Equipe</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 400px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: auto; }
+        h2 { color: #333; text-align: center; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px; cursor: pointer; border: none; border-radius: 5px; background: #28a745; color: white; }
+        ul { list-style: none; padding: 0; }
+        li { background: #f9f9f9; margin-bottom: 8px; padding: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #ccc; }
+        .destaque { border-left-color: #ffc107; background: #fffbeb; font-weight: bold; }
+        .btn-star { background: none; color: #ffc107; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Equipe de Sucesso</h2>
+    <div class="input-group">
+        <input type="text" id="nomeFunc" placeholder="Nome do funcionário">
+        <button onclick="adicionar()">Add</button>
+    </div>
+    <ul id="lista"></ul>
+</div>
+
+<script>
+    function adicionar() {
+        const nome = document.getElementById('nomeFunc').value;
+        if (!nome) return;
+
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${nome}</span> 
+                        <button class="btn-star" onclick="marcarDestaque(this)">☆</button>`;
+        
+        document.getElementById('lista').appendChild(li);
+        document.getElementById('nomeFunc').value = '';
+    }
+
+    function marcarDestaque(btn) {
+        // Remove destaque de todos
+        document.querySelectorAll('li').forEach(el => el.classList.remove('destaque'));
+        // Adiciona no clicado
+        btn.parentElement.classList.add('destaque');
+        alert("🎉 Temos um novo funcionário do mês!");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+   <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Gerador de Dogs</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding: 20px; }
+        img { max-width: 500px; border-radius: 10px; margin-top: 20px; display: block; margin-left: auto; margin-right: auto; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #6a5acd; color: white; border: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>🐶 Gerador de Doguinhos</h1>
+    <button onclick="buscarCachorro()">Quero outro!</button>
+    <div id="conteudo"></div>
+
+    <script>
+        function buscarCachorro() {
+            fetch('https://dog.ceo/api/breeds/image/random')
+                .then(res => res.json())
+                .then(data => {
+                    const div = document.getElementById('conteudo');
+                    div.innerHTML = `<img src="${data.message}" alt="Cachorro fofo">`;
+                })
+                .catch(err => console.error("Erro ao buscar:", err));
+        }
+
+        // Carrega um ao abrir a página
+        buscarCachorro();
+    </script>
+</body>
+</html>
+    
+</body>
+</html>
+
+https://dog.ceo/api/breeds/image/random
